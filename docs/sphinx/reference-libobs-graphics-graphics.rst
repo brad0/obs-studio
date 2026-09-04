@@ -1029,7 +1029,7 @@ Texture Functions
 
 .. function:: gs_texture_t *gs_texture_create_from_dmabuf(unsigned int width, unsigned int height, uint32_t drm_format, enum gs_color_format color_format, uint32_t n_planes, const int *fds, const uint32_t *strides, const uint32_t *offsets, const uint64_t *modifiers)
 
-   **only Linux, FreeBSD, DragonFly:** Creates a texture from DMA-BUF metadata.
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Creates a texture from DMA-BUF metadata.
 
    Exchanging DMA-BUFs is a verbose process because of its multiplanar nature.
    For example, YUV can have each plane as a color channel, or a monitor buffer
@@ -1069,7 +1069,7 @@ Texture Functions
 
 .. function:: bool *gs_query_dmabuf_capabilities(enum gs_dmabuf_flags *dmabuf_flags, uint32_t **drm_formats, size_t *n_formats)
 
-   **only Linux, FreeBSD, DragonFly:** Queries the capabilities for DMA-BUFs.
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Queries the capabilities for DMA-BUFs.
 
    Graphics cards can optimize frame buffers by storing them in custom layouts,
    depending on their hardware features. These layouts can make these frame
@@ -1088,7 +1088,7 @@ Texture Functions
 
 .. function:: bool *gs_query_dmabuf_modifiers_for_format(uint32_t drm_format, uint64_t **modifiers, size_t *n_modifiers)
 
-   **only Linux, FreeBSD, DragonFly:** Queries the supported DMA-BUF modifiers for a given format.
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Queries the supported DMA-BUF modifiers for a given format.
 
    This function queries all supported explicit modifiers for a format,
    stores them as an array and returns the number of supported modifiers.
@@ -1104,7 +1104,7 @@ Texture Functions
 
 .. function:: bool gs_query_sync_capabilities(void)
 
-   **only Linux, FreeBSD, DragonFly:** Checks if the use of synchronization objects is supported
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Checks if the use of synchronization objects is supported
 
    :rtype:  bool
    :return: *true* if supported, *false* otherwise
@@ -1113,7 +1113,7 @@ Texture Functions
 
 .. function:: gs_sync_t *gs_sync_create(void)
 
-   **only Linux, FreeBSD, DragonFly:** Creates a synchronization object
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Creates a synchronization object
 
    Inserts a fence command into the command stream of the bound context and
    creates a synchronization object that is signalled when all the commands
@@ -1125,7 +1125,7 @@ Texture Functions
 
 .. function:: gs_sync_t *gs_sync_create_from_syncobj_timeline_point(int syncobj_fd, uint64_t timeline_point)
 
-   **only Linux, FreeBSD, DragonFly:** Creates a synchronization object
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Creates a synchronization object
 
    Creates a synchronization object that is signalled when the specified
    timeline point of the given DRM syncobj is signalled.
@@ -1138,7 +1138,7 @@ Texture Functions
 
 .. function:: void gs_sync_destroy(gs_sync_t *sync)
 
-   **only Linux, FreeBSD, DragonFly:** Destroys a synchronization object
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Destroys a synchronization object
 
    If the given synchronization object is in use, it will be marked for
    destruction and will be destroyed later when it is no longer referenced.
@@ -1149,7 +1149,7 @@ Texture Functions
 
 .. function:: bool gs_sync_export_syncobj_timeline_point(gs_sync_t *sync, int syncobj_fd, uint64_t timeline_point)
 
-   **only Linux, FreeBSD, DragonFly:** Exports a synchronization object to a DRM syncobj timeline point
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Exports a synchronization object to a DRM syncobj timeline point
 
    Creates a DRM syncobj timeline point that is signalled when the given
    synchronization object is signalled.
@@ -1164,7 +1164,7 @@ Texture Functions
 
 .. function:: bool gs_sync_signal_syncobj_timeline_point(int syncobj_fd, uint64_t timeline_point)
 
-   **only Linux, FreeBSD, DragonFly:** Signals a DRM syncobj timeline point
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Signals a DRM syncobj timeline point
 
    :param syncobj_fd:     A file descriptor that is referencing a DRM syncobj
    :param timeline_point: Timeline point of the DRM syncobj
@@ -1175,7 +1175,7 @@ Texture Functions
 
 .. function:: bool gs_sync_wait(gs_sync_t *sync)
 
-   **only Linux, FreeBSD, DragonFly:** Wait for a synchronization object to be signalled
+   **only Linux, FreeBSD, DragonFly, OpenBSD:** Wait for a synchronization object to be signalled
 
    Blocks the execution of the commands that would be inserted into the command
    stream of the bound context until the given synchronization object is
